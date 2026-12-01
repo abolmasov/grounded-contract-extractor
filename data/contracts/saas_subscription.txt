@@ -1,0 +1,27 @@
+SOFTWARE SUBSCRIPTION AGREEMENT
+
+This Software Subscription Agreement (the "Agreement") is entered into as of March 1, 2026 (the "Effective Date") by and between Northwind Analytics Ltd., a company registered in England ("Provider"), and Bluefin Logistics Inc., a Delaware corporation ("Customer").
+
+1. SERVICES
+1.1 Provider will make the Northwind Insights platform available to Customer for the number of users stated in the Order Form.
+
+2. TERM AND RENEWAL
+2.1 The initial term of this Agreement is twenty-four (24) months from the Effective Date.
+2.2 This Agreement will automatically renew for successive twelve (12) month periods unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.
+
+3. FEES AND PAYMENT
+3.1 Customer will pay the annual subscription fee of USD 48,000.
+3.2 Invoices are payable within sixty (60) days of the invoice date.
+
+4. TERMINATION
+4.1 Either party may terminate this Agreement for material breach that remains uncured thirty (30) days after written notice.
+4.2 Customer may not terminate this Agreement for convenience.
+
+5. CONFIDENTIALITY
+5.1 Each party will protect the other party's Confidential Information for the term of this Agreement and for three (3) years thereafter.
+
+6. LIMITATION OF LIABILITY
+6.1 Each party's total aggregate liability under this Agreement will not exceed the fees paid by Customer in the twelve (12) months preceding the claim.
+
+7. GOVERNING LAW
+7.1 This Agreement is governed by the laws of England and Wales.

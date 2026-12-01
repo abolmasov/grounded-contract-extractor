@@ -1,0 +1,39 @@
+{
+  "_comment": "Hand-labelled expected values. 'expect' lists key tokens that must appear in the extracted value; found=false means the term is absent from the contract.",
+  "saas_subscription.txt": {
+    "parties": {"found": true, "expect": ["northwind", "bluefin"]},
+    "effective_date": {"found": true, "expect": ["march", "1", "2026"]},
+    "initial_term": {"found": true, "expect": ["24", "months"]},
+    "auto_renewal": {"found": true, "expect": ["yes"]},
+    "renewal_notice": {"found": true, "expect": ["90", "days"]},
+    "payment_terms": {"found": true, "expect": ["60", "days"]},
+    "termination_for_convenience": {"found": true, "expect": ["no"]},
+    "liability_cap": {"found": true, "expect": ["12", "months"]},
+    "confidentiality_period": {"found": true, "expect": ["3", "years"]},
+    "governing_law": {"found": true, "expect": ["england"]}
+  },
+  "consulting_msa.txt": {
+    "parties": {"found": true, "expect": ["harbor", "meridian"]},
+    "effective_date": {"found": true, "expect": ["15", "january", "2026"]},
+    "initial_term": {"found": true, "expect": ["1", "year"]},
+    "auto_renewal": {"found": true, "expect": ["no"]},
+    "renewal_notice": {"found": false, "expect": []},
+    "payment_terms": {"found": true, "expect": ["30", "days"]},
+    "termination_for_convenience": {"found": true, "expect": ["yes", "45"]},
+    "liability_cap": {"found": true, "expect": ["200000"]},
+    "confidentiality_period": {"found": true, "expect": ["5", "years"]},
+    "governing_law": {"found": true, "expect": ["new", "york"]}
+  },
+  "data_processing_vendor.txt": {
+    "parties": {"found": true, "expect": ["quarry", "lantern"]},
+    "effective_date": {"found": true, "expect": ["last", "signature"]},
+    "initial_term": {"found": true, "expect": ["36", "months"]},
+    "auto_renewal": {"found": true, "expect": ["yes"]},
+    "renewal_notice": {"found": true, "expect": ["180", "days"]},
+    "payment_terms": {"found": true, "expect": ["45", "days"]},
+    "termination_for_convenience": {"found": true, "expect": ["no"]},
+    "liability_cap": {"found": false, "expect": []},
+    "confidentiality_period": {"found": true, "expect": ["indefinite"]},
+    "governing_law": {"found": true, "expect": ["germany"]}
+  }
+}

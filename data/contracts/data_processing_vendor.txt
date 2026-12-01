@@ -1,0 +1,18 @@
+VENDOR SERVICES AND DATA PROCESSING AGREEMENT
+
+Parties: Quarry Cloud GmbH ("Vendor") and Lantern Retail Group S.A. ("Company").
+Effective: this agreement takes effect on the date of the last signature below.
+
+A. Scope. Vendor hosts and processes Company's customer order data as set out in Annex 1.
+
+B. Duration. The agreement runs for an initial period of thirty-six (36) months and then renews automatically for further periods of thirty-six (36) months, unless terminated by either party with at least one hundred and eighty (180) days' notice before the renewal date.
+
+C. Charges. Company pays the monthly charges in Annex 2. Payment is due forty-five (45) days after the end of the month in which the invoice is issued.
+
+D. Ending the agreement. Company may end this agreement early only if Vendor commits a material breach of the data protection provisions.
+
+E. Confidential information. The parties keep each other's confidential information secret indefinitely.
+
+F. Responsibility. Nothing in this agreement limits Vendor's liability for breaches of data protection law.
+
+G. Applicable law. This agreement is subject to the laws of Germany, with exclusive jurisdiction of the courts of Munich.
