@@ -58,18 +58,18 @@ python -m contract_extractor.eval
 
 `data/` holds three fictional contracts (a SaaS subscription, a consulting MSA, and a vendor data-processing agreement) with hand-labelled answers in `data/gold.json`. They were written to include traps: a heading that contains "renewal", a contract that explicitly does **not** auto-renew, a term that starts "on the date of the last signature", and a vendor with **no** liability cap.
 
-Regex baseline (`--offline`):
+The checked-in [offline evaluation report](data/offline-eval.md) is generated directly from those fixtures:
 
-```
-accuracy:  87%    grounding: 100%
-misses:
-  - saas_subscription.txt / renewal_notice: got not_found ''          ← matched the "TERM AND RENEWAL" heading
-  - consulting_msa.txt / initial_term: got not_found ''               ← "continues for a period of one (1) year"
-  - consulting_msa.txt / termination_for_convenience: got verified 'Yes'  ← keyword hit, wrong reading
-  - data_processing_vendor.txt / termination_for_convenience: got not_found ''
+```bash
+python -m contract_extractor.eval --offline > data/offline-eval.md
+python -m contract_extractor.eval --offline --format json
 ```
 
-Run `python -m contract_extractor.eval` with credentials to score Claude on the same set. Scoring is token-based and lenient: expected key tokens must appear in the value. Three contracts are enough to exercise the pipeline, but too few to compare models seriously. Add labelled contracts to `data/` before relying on the numbers.
+The regex baseline scored **26/30 fields (86.7%)**: 24 correct extractions, 2 correct not-stated answers, 3 missed clauses, no unsupported answers, and 1 incorrect value with a matching source quote. All 25 returned quotes matched the source, illustrating why quote grounding and correctness are reported separately. A matching quote does not prove the value interprets it correctly.
+
+A correct extraction needs both a source quote and a value that matches the expected tokens. The report separately counts values returned without a matching quote or for a labelled absence as unsupported, and expected clauses answered as not found (or omitted) as missed. An omitted field is never scored as a correct absence.
+
+Run `python -m contract_extractor.eval` with credentials to score Claude on the same fixtures. The checked-in report is offline only; it does not measure Claude. Token scoring is lenient and three fictional contracts are too few to compare models or estimate performance on real contracts.
 
 ## Layout
 
@@ -79,7 +79,7 @@ Run `python -m contract_extractor.eval` with credentials to score Claude on the 
 | `contract_extractor/grounding.py` | Quote-to-source matching with offset mapping |
 | `contract_extractor/risks.py` | Deterministic review rules |
 | `contract_extractor/offline.py` | Regex baseline / offline backend |
-| `contract_extractor/eval.py` | Accuracy and grounding scores against `data/gold.json` |
+| `contract_extractor/eval.py` | Reproducible outcome and grounding reports against `data/gold.json` |
 | `contract_extractor/llm.py` | Claude backend with JSON-schema output |
 
 ## Tests

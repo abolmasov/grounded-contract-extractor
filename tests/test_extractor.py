@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from contract_extractor.eval import is_correct, run
+from contract_extractor.eval import classify, is_correct, main, run
 from contract_extractor.extract import extract
 from contract_extractor.grounding import find_span
 from contract_extractor.llm import strict_json_schema
@@ -77,8 +77,38 @@ def test_eval_matching_rules() -> None:
 
 def test_offline_baseline_eval_runs() -> None:
     result = run(OfflineLLM())
-    assert 0.5 < result["accuracy"] <= 1.0
-    assert result["grounding"] == 1.0  # baseline quotes whole sentences, so all should verify
+    assert result["field_pairs"] == 30
+    assert result["accuracy"] == 26 / 30
+    assert result["grounding"] == 1.0  # right quote location does not imply right interpretation
+    assert result["outcomes"] == {
+        "correct_extraction": 24,
+        "correct_absence": 2,
+        "missed_clause": 3,
+        "unsupported_answer": 0,
+        "incorrect_value": 1,
+        "missing_response": 0,
+    }
+
+
+def test_eval_does_not_reward_unsupported_values_or_omissions() -> None:
+    present = {"found": True, "expect": ["ireland"]}
+    absent = {"found": False, "expect": []}
+    ungrounded = CheckedField("governing_law", "ungrounded", "Ireland")
+    verified = CheckedField("governing_law", "verified", "Ireland")
+    missing = CheckedField("governing_law", "missing")
+    assert not is_correct(ungrounded, present)
+    assert classify(ungrounded, present) == "unsupported_answer"
+    assert classify(verified, absent) == "unsupported_answer"
+    assert classify(missing, present) == "missed_clause"
+    assert classify(missing, absent) == "missing_response"
+
+
+def test_eval_json_reports_outcome_categories(capsys) -> None:
+    assert main(["--offline", "--format", "json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["contracts"] == 3
+    assert sum(report["outcomes"].values()) == report["field_pairs"]
+    assert len(report["errors"]) == 4
 
 
 def test_schema_is_strict() -> None:
